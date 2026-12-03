@@ -64,6 +64,23 @@ import { CustomCursor } from "@/components/custom-cursor";
 import { HeaderBackground } from "@/components/header-background";
 import { ChromaticEdge } from "@/components/chromatic-edge";
 
+/*
+ * Snippet de Tesuto (tests A/B), en el <head>. Contenido estático, sin datos
+ * del visitante: por eso va con dangerouslySetInnerHTML.
+ *
+ * Antes ocultaba la página entera a todos y cargaba tesuto.js síncrono: si el
+ * script tardaba o fallaba (su despliegue llegó a dar 404), la web quedaba en
+ * negro los 4 s del tope. Ahora:
+ * - Sólo oculta si el visitante ya aceptó la analítica (la elección vive en
+ *   localStorage, ver src/utils/consent.ts). Sin consentimiento Tesuto no
+ *   asigna variantes, así que no hay parpadeo que evitar.
+ * - tesuto.js se inserta sin bloquear el parseo; si no carga, se muestra la
+ *   página en el acto (onerror) y, si tarda, el tope es de 1,5 s.
+ * - data-consent="required": no crea cookies ni asigna variantes hasta que
+ *   <TesutoConsent /> le pasa el consentimiento analítico.
+ */
+const TESUTO_SNIPPET = `(function(w,d,c,t,src){var h=d.documentElement,ok=false;try{var v=JSON.parse(localStorage.getItem("cookie-consent")||"null");ok=!!(v&&v.version===1&&v.analytics)}catch(e){}w.tesutoHide={end:function(){h.classList.remove(c)}};if(ok){h.classList.add(c);setTimeout(w.tesutoHide.end,t)}w.tesuto=w.tesuto||function(){(w.tesuto.q=w.tesuto.q||[]).push(arguments)};var s=d.createElement("script");s.src=src;s.setAttribute("data-consent","required");s.onerror=w.tesutoHide.end;d.head.appendChild(s)})(window,document,"tesuto-hide",1500,"https://tesuto.fcophox.com/tesuto.js?id=TST-JTE36YR");`;
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -100,22 +117,14 @@ export default async function RootLayout({
     >
       <head>
         {/*
-          Tesuto (tests A/B). Va arriba del todo y en etiquetas crudas, no con
-          next/script: el anti-flicker tiene que ocultar el documento antes del
-          primer pintado y tesuto.js debe cargar síncrono para aplicar la
-          variante sin parpadeo. Modifica la clase de <html> antes de hidratar;
-          lo cubre el suppressHydrationWarning de arriba.
-          Con data-consent="required" no crea cookies ni asigna variantes hasta
-          que <TesutoConsent /> le pasa el consentimiento analítico.
+          Tesuto (tests A/B). Va arriba del todo: el anti-flicker tiene que
+          ocultar el documento antes del primer pintado. Modifica la clase de
+          <html> antes de hidratar; lo cubre el suppressHydrationWarning.
+          Ver TESUTO_SNIPPET: sólo oculta a quien ya aceptó la analítica, y
+          nunca más de 1,5 s ni si tesuto.js no carga.
         */}
         <style>{`.tesuto-hide{opacity:0 !important}`}</style>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(w,d,c,t){d.documentElement.className+=" "+c;w.tesutoHide={end:function(){d.documentElement.className=d.documentElement.className.replace(new RegExp("\\\\s?"+c+"\\\\b","g"),"")}};setTimeout(w.tesutoHide.end,t);w.tesuto=w.tesuto||function(){(w.tesuto.q=w.tesuto.q||[]).push(arguments)};})(window,document,"tesuto-hide",4000);`,
-          }}
-        />
-        {/* eslint-disable-next-line @next/next/no-sync-scripts */}
-        <script src="https://tesuto.fcophox.com/tesuto.js?id=TST-JTE36YR" data-consent="required" />
+        <script dangerouslySetInnerHTML={{ __html: TESUTO_SNIPPET }} />
       </head>
       <body className="min-h-full overflow-x-hidden relative flex flex-col bg-background text-foreground transition-colors duration-300">
         <NextIntlClientProvider messages={messages}>

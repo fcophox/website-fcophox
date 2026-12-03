@@ -12,6 +12,8 @@ import { useSyncExternalStore } from "react";
  * `version` permite volver a preguntar si cambian las categorías o la política:
  * al subirla, cualquier elección anterior se trata como inexistente.
  */
+// El snippet de Tesuto en src/app/layout.tsx lee esta clave y versión antes de
+// hidratar: si cambian, actualiza TESUTO_SNIPPET.
 const STORAGE_KEY = "cookie-consent";
 const VERSION = 1;
 const CHANGE_EVENT = "cookie-consent-change";
