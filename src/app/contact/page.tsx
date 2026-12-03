@@ -11,6 +11,8 @@ import { useTranslations } from "next-intl";
 export default function ContactPage() {
   const t = useTranslations('ContactPage');
   const [activeForm, setActiveForm] = useState<"none" | "message" | "consulting" | "meeting">("none");
+  // ?topic=cv llega desde el modal del CV: el mensaje para pedir el código va ya escrito.
+  const [topic, setTopic] = useState<"cv" | null>(null);
   const formRef = useRef<HTMLDivElement>(null);
 
   const formHeaders = {
@@ -24,6 +26,10 @@ export default function ContactPage() {
     const formParam = params.get("form");
     if (formParam === "message" || formParam === "consulting" || formParam === "meeting") {
       setActiveForm(formParam);
+    }
+    if (params.get("topic") === "cv") {
+      setActiveForm("message");
+      setTopic("cv");
     }
   }, []);
 
@@ -192,7 +198,17 @@ export default function ContactPage() {
                   </button>
                 </div>
 
-                {activeForm === "message" && <MessageForm />}
+                {activeForm === "message" && (
+                  topic === "cv" ? (
+                    <MessageForm
+                      initialMessage={t('cvRequestMessage')}
+                      topic="cv-request"
+                      banner={t('cvRequestBanner')}
+                    />
+                  ) : (
+                    <MessageForm />
+                  )
+                )}
                 {activeForm === "consulting" && <ConsultingForm />}
                 {activeForm === "meeting" && <MeetingForm />}
               </div>

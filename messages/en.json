@@ -255,8 +255,7 @@
   },
   "PortfolioPage": {
     "backHome": "Back to Home",
-    "metaTitle": "Portfolio"
-,
+    "metaTitle": "Portfolio",
     "otherTitle": "Other design projects",
     "moreTitle": "More designs",
     "galleryOpen": "Open image",
@@ -292,7 +291,9 @@
     "msgFormTitle": "Let's talk via message",
     "consultFormTitle": "Let's generate a UX consulting",
     "meetFormTitle": "Let's schedule a virtual meeting",
-    "hide": "Hide"
+    "hide": "Hide",
+    "cvRequestBanner": "CV access request: fill in your name and email, and I’ll send you the code.",
+    "cvRequestMessage": "Hi Francisco, I’d like to review your CV. Could you share the access code with me? Thanks!"
   },
   "BlogPage": {
     "backHome": "Back to Home",
@@ -638,5 +639,19 @@
       "viewGithub": "View GitHub",
       "githubSoon": "The repository will be available soon"
     }
+  },
+  "CvAccess": {
+    "title": "Private-access CV",
+    "desc": "I share my CV with recruiters and teams who ask for it. Enter the 4-digit code I sent you.",
+    "digit": "Digit {n} of 4",
+    "submit": "View CV",
+    "checking": "Checking…",
+    "invalid": "That code is not correct. Check it and try again.",
+    "rate": "Too many attempts. Wait a few minutes or ask me for the code.",
+    "config": "CV access is not available right now. Write to me and I will send it.",
+    "noCode": "Don’t have the code?",
+    "requestLink": "Write to me and I’ll send it",
+    "close": "Close",
+    "backHome": "Back to home"
   }
 }

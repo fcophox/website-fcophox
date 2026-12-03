@@ -5,6 +5,7 @@ import { EvolutionTimeline } from "@/components/evolution-timeline";
 import { AreasColaboracion } from "@/components/areas-colaboracion";
 import { CertificationsSection } from "@/components/certifications";
 import { ContactCtaV3 } from "@/components/v3/contact-cta";
+import { CvLink } from "@/components/cv-access";
 import Link from "next/link";
 import Image from "next/image";
 import { RevealImage } from "@/components/reveal-image";
@@ -124,13 +125,12 @@ export default function AboutPage() {
                 <LinkedinIcon className="w-5 h-5 mr-2" />
                 {t('linkedin')}
               </a>
-              <Link
-                href="/cv"
+              <CvLink
                 className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-[#27272A] text-white font-medium hover:bg-[#27272A]/80 transition-colors"
               >
                 <Download className="w-5 h-5 mr-2" />
                 Ver CV
-              </Link>
+              </CvLink>
             </div>
           </motion.div>
         </div>

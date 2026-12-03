@@ -70,7 +70,12 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const locale = await getLocale();
-  const messages = await getMessages();
+  /*
+   * Los textos del CV no van al cliente en todas las páginas: /cv los entrega
+   * por su cuenta, sólo a quien ingresó el código de acceso.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  const { CvPage: _cvPage, ...messages } = await getMessages();
 
   return (
     <html

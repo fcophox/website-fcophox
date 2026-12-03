@@ -4,6 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRight } from "lucide-react";
 
 import { STUDY_LOGOS } from "@/data/study-logos";
+import { CvLink } from "@/components/cv-access";
 
 /**
  * Trayectoria resumida: la etiqueta a la izquierda y, a la derecha, una sola
@@ -86,10 +87,10 @@ export async function ExperienceV3() {
                 {t("ctaAbout")}
                 <ArrowRight size={16} className={arrow} aria-hidden />
               </Link>
-              <Link href="/cv" className={link}>
+              <CvLink className={link}>
                 {t("ctaCv")}
                 <ArrowRight size={16} className={arrow} aria-hidden />
-              </Link>
+              </CvLink>
             </div>
           </div>
         </div>
