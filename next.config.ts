@@ -7,29 +7,21 @@ const withNextIntl = createNextIntlPlugin();
 const nextConfig: NextConfig = {
   images: {
     /*
-     * Ajustes para no agotar la cuota de Image Optimization de Vercel, que
-     * cuenta cada variante generada (transformación) y sus KB escritos en caché:
+     * Sin Image Optimization de Vercel: las imágenes se sirven tal cual desde
+     * la CDN de archivos estáticos, que no consume cuota.
      *
-     * - `deviceSizes` sin 2048 ni 3840: en un `fill` sin `sizes` Next ofrecía
-     *   hasta 3840 px, y cada variante de ese tamaño son cientos de KB escritos.
-     * - `minimumCacheTTL` de 31 días: las imágenes locales se indexan por su
-     *   contenido, así que cambiar el archivo ya invalida la caché por sí solo.
-     *   Las portadas firmadas del CMS no pasan por el optimizador (ver
-     *   `isSignedStorageUrl`), así que este valor no choca con su caducidad.
-     * - `localPatterns` con `search: ''`: sin query strings, cada `?v=` distinto
-     *   sería otra entrada en caché.
+     * El plan Hobby agotó su cuota de optimización y Vercel respondía 402
+     * (OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED) a todo /_next/image: las
+     * imágenes salían rotas en todo el sitio. Los ajustes anteriores
+     * (`deviceSizes`, `minimumCacheTTL`, `localPatterns`) sólo reducían el
+     * consumo; esto lo elimina.
      *
-     * `qualities` ([75]) y `formats` (webp) ya son los valores por defecto de
-     * Next 16.
+     * El coste es que no hay variantes por ancho ni conversión de formato, así
+     * que cada imagen de public/ tiene que subirse ya liviana: WebP y al tamaño
+     * en que se muestra (hoy la más pesada en uso ronda los 200 KB). Las
+     * portadas firmadas del CMS ya se servían sin optimizar.
      */
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    minimumCacheTTL: 2678400,
-    localPatterns: [
-      {
-        pathname: '/**',
-        search: '',
-      },
-    ],
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: 'https',
