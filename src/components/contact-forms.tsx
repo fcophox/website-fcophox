@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { User, Mail, MessageSquare, Send, Globe, Clock, Loader2, CheckCircle2 } from "lucide-react";
@@ -72,9 +72,26 @@ function TypewriterEffect({ text }: { text: string }) {
   );
 }
 
-export function MessageForm() {
+type MessageFormProps = {
+  /** Mensaje ya escrito, p. ej. al llegar desde "¿No tienes el código del CV?". */
+  initialMessage?: string;
+  /** Motivo del envío; viaja en el payload y cambia el asunto del aviso. */
+  topic?: string;
+  /** Aviso sobre el formulario que explica por qué viene precargado. */
+  banner?: string;
+};
+
+export function MessageForm({ initialMessage = "", topic, banner }: MessageFormProps = {}) {
   const t = useTranslations('ContactForms');
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: initialMessage });
+  const nameRef = useRef<HTMLInputElement>(null);
+
+  // Con el mensaje ya escrito, lo único que falta es el nombre: el foco va ahí.
+  useEffect(() => {
+    if (!initialMessage) return;
+    const id = setTimeout(() => nameRef.current?.focus({ preventScroll: true }), 450);
+    return () => clearTimeout(id);
+  }, [initialMessage]);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
@@ -92,6 +109,7 @@ export function MessageForm() {
           email: formData.email,
           messageType: "message",
           message: formData.message,
+          ...(topic ? { payload: { topic } } : {}),
         }),
       });
       if (res.ok) {
@@ -122,12 +140,18 @@ export function MessageForm() {
 
   return (
     <form className="flex flex-col gap-8 w-full" onSubmit={handleSubmit}>
+      {banner && (
+        <p className="rounded-2xl border border-primary/30 bg-primary/10 px-5 py-4 text-body-sm text-foreground">
+          {banner}
+        </p>
+      )}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="flex flex-col gap-2">
           <label className="text-body-sm font-medium text-muted-foreground">{t('lblName')}</label>
           <div className="relative">
             <User className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground w-5 h-5" />
             <input
+              ref={nameRef}
               type="text"
               required
               value={formData.name}
@@ -176,7 +200,7 @@ export function MessageForm() {
       <div className="flex items-center gap-4 bg-surface/50 p-4 rounded-2xl border border-border/10 mt-2">
         <div className="relative shrink-0">
           <div className="relative w-12 h-12 rounded-full overflow-hidden border border-border/20">
-            <Image src="/brand/francisco-avatar.png?v=2" alt="Francisco" fill className="object-cover" />
+            <Image src="/brand/francisco-avatar.webp" alt="Francisco" fill sizes="48px" className="object-cover" />
           </div>
           <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#111113] z-10 flex items-center justify-center">
             <div className="absolute w-full h-full bg-green-500 rounded-full animate-ping opacity-75" />
@@ -388,7 +412,7 @@ export function ConsultingForm() {
       <div className="flex items-center gap-4 bg-surface/50 p-4 rounded-2xl border border-border/10">
         <div className="relative shrink-0">
           <div className="relative w-12 h-12 rounded-full overflow-hidden border border-border/20">
-            <Image src="/brand/francisco-avatar.png?v=2" alt="Francisco" fill className="object-cover" />
+            <Image src="/brand/francisco-avatar.webp" alt="Francisco" fill sizes="48px" className="object-cover" />
           </div>
           <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#111113] z-10 flex items-center justify-center">
             <div className="absolute w-full h-full bg-green-500 rounded-full animate-ping opacity-75" />
@@ -712,7 +736,7 @@ export function MeetingForm() {
       <div className="flex items-center gap-4 bg-surface/50 p-4 rounded-2xl border border-border/10 mt-2">
         <div className="relative shrink-0">
           <div className="relative w-12 h-12 rounded-full overflow-hidden border border-border/20">
-            <Image src="/brand/francisco-avatar.png?v=2" alt="Francisco" fill className="object-cover" />
+            <Image src="/brand/francisco-avatar.webp" alt="Francisco" fill sizes="48px" className="object-cover" />
           </div>
           <div className="absolute bottom-0 right-0 w-3.5 h-3.5 bg-green-500 rounded-full border-2 border-[#111113] z-10 flex items-center justify-center">
             <div className="absolute w-full h-full bg-green-500 rounded-full animate-ping opacity-75" />

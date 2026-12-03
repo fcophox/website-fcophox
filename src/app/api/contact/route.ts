@@ -76,7 +76,7 @@ export async function POST(request: Request) {
     const { error: emailError } = await resend.emails.send({
       from: "Web <onboarding@resend.dev>",
       to: [process.env.CONTACT_EMAIL || "fcojhormazabalh@gmail.com"],
-      subject: `[Web] ${ASUNTOS[messageType]} - ${name}`,
+      subject: `[Web] ${payload?.topic === "cv-request" ? "Solicitud del código del CV" : ASUNTOS[messageType]} - ${name}`,
       text: `Nombre: ${name}\nEmail: ${email}\nTipo: ${messageType}\n\nMensaje:\n${message}`,
     });
 

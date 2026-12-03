@@ -255,8 +255,7 @@
   },
   "PortfolioPage": {
     "backHome": "Volver al Inicio",
-    "metaTitle": "Portafolio"
-,
+    "metaTitle": "Portafolio",
     "otherTitle": "Otros proyectos de diseño",
     "moreTitle": "Más diseños",
     "galleryOpen": "Abrir imagen",
@@ -292,7 +291,9 @@
     "msgFormTitle": "Hablemos por mensaje",
     "consultFormTitle": "Generemos una consultoría UX",
     "meetFormTitle": "Agendemos una reunión virtual",
-    "hide": "Ocultar"
+    "hide": "Ocultar",
+    "cvRequestBanner": "Solicitud de acceso al CV: completa tu nombre y correo, y te envío el código.",
+    "cvRequestMessage": "Hola Francisco, me gustaría revisar tu CV. ¿Me podrías compartir el código de acceso? ¡Gracias!"
   },
   "BlogPage": {
     "backHome": "Volver al Inicio",
@@ -638,5 +639,19 @@
       "viewGithub": "Ver GitHub",
       "githubSoon": "El repositorio estará disponible pronto"
     }
+  },
+  "CvAccess": {
+    "title": "CV con acceso privado",
+    "desc": "Comparto mi CV con reclutadores y equipos que me lo solicitan. Ingresa el código de 4 dígitos que te envié.",
+    "digit": "Dígito {n} de 4",
+    "submit": "Ver CV",
+    "checking": "Verificando…",
+    "invalid": "El código no es correcto. Revísalo e inténtalo de nuevo.",
+    "rate": "Demasiados intentos. Espera unos minutos o pídeme el código.",
+    "config": "El acceso al CV no está disponible en este momento. Escríbeme y te lo envío.",
+    "noCode": "¿No tienes el código?",
+    "requestLink": "Escríbeme y te lo envío",
+    "close": "Cerrar",
+    "backHome": "Volver al inicio"
   }
 }

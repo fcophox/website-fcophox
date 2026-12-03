@@ -20,7 +20,6 @@ const estaticas: Entrada[] = [
   { url: `${SITE_URL}/case-studies`, changeFrequency: 'monthly', priority: 0.8, lastModified: ahora },
   { url: `${SITE_URL}/methodology`, changeFrequency: 'monthly', priority: 0.8, lastModified: ahora },
   { url: `${SITE_URL}/resources`, changeFrequency: 'monthly', priority: 0.6, lastModified: ahora },
-  { url: `${SITE_URL}/cv`, changeFrequency: 'yearly', priority: 0.5, lastModified: ahora },
   { url: `${SITE_URL}/contact`, changeFrequency: 'yearly', priority: 0.5, lastModified: ahora },
   { url: `${SITE_URL}/legal/privacy`, changeFrequency: 'yearly', priority: 0.3, lastModified: ahora },
   { url: `${SITE_URL}/legal/cookies`, changeFrequency: 'yearly', priority: 0.3, lastModified: ahora },
