@@ -79,7 +79,7 @@ import { ChromaticEdge } from "@/components/chromatic-edge";
  * - data-consent="required": no crea cookies ni asigna variantes hasta que
  *   <TesutoConsent /> le pasa el consentimiento analítico.
  */
-const TESUTO_SNIPPET = `(function(w,d,c,t,src){var h=d.documentElement,ok=false;try{var v=JSON.parse(localStorage.getItem("cookie-consent")||"null");ok=!!(v&&v.version===1&&v.analytics)}catch(e){}w.tesutoHide={end:function(){h.classList.remove(c)}};if(ok){h.classList.add(c);setTimeout(w.tesutoHide.end,t)}w.tesuto=w.tesuto||function(){(w.tesuto.q=w.tesuto.q||[]).push(arguments)};var s=d.createElement("script");s.src=src;s.setAttribute("data-consent","required");s.onerror=w.tesutoHide.end;d.head.appendChild(s)})(window,document,"tesuto-hide",1500,"https://tesuto.fcophox.com/tesuto.js?id=TST-JTE36YR");`;
+const TESUTO_SNIPPET = `(function(w,d,c,t,src){var h=d.documentElement,ok=false;try{var v=JSON.parse(localStorage.getItem("cookie-consent")||"null");ok=!!(v&&v.version===1&&v.analytics)}catch(e){}w.tesutoHide={end:function(){h.classList.remove(c)}};if(ok){h.classList.add(c);setTimeout(w.tesutoHide.end,t)}w.tesuto=w.tesuto||function(){(w.tesuto.q=w.tesuto.q||[]).push(arguments)};var s=d.createElement("script");s.src=src;s.setAttribute("data-consent","required");s.onerror=w.tesutoHide.end;d.head.appendChild(s)})(window,document,"tesuto-hide",1500,"https://tesuto.fcophox.com/tesuto.js?id=TST-KUM3DUK");`;
 
 export default async function RootLayout({
   children,
