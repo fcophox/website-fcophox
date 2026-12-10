@@ -63,21 +63,16 @@ export default function AboutPage() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="w-full lg:w-[400px] shrink-0"
+            className="w-full max-w-[320px] mx-auto lg:mx-0 lg:w-[320px] shrink-0"
           >
-            <div className="group relative aspect-[9/16] rounded-2xl overflow-hidden">
+            <div className="relative aspect-[9/16] rounded-2xl overflow-hidden">
               <RevealImage
                 src="/about/fcophox-about.webp"
                 alt="Francisco Hormazábal"
                 fill
-                className="object-cover grayscale transition-[filter] duration-700 ease-out group-hover:grayscale-0"
-                sizes="(max-width: 1024px) 100vw, 400px"
+                className="object-cover"
+                sizes="320px"
               />
-              <div className="absolute inset-x-0 bottom-0 p-6 pt-12 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-end justify-center text-center">
-                <p className="text-body-sm font-medium text-white drop-shadow-md">
-                  {t('imageHoverText')}
-                </p>
-              </div>
             </div>
           </motion.div>
 
