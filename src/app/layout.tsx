@@ -63,6 +63,7 @@ import { Footer } from "@/components/footer";
 import { CustomCursor } from "@/components/custom-cursor";
 import { HeaderBackground } from "@/components/header-background";
 import { ChromaticEdge } from "@/components/chromatic-edge";
+import { AnimatedFavicon } from "@/components/animated-favicon";
 
 /*
  * Snippet de Tesuto (tests A/B), en el <head>. Contenido estático, sin datos
@@ -140,6 +141,7 @@ export default async function RootLayout({
             forcedTheme="dark"
             disableTransitionOnChange
           >
+            <AnimatedFavicon />
             <CustomCursor />
             <HeaderBackground />
             <Navbar />
